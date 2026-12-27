@@ -1,0 +1,24 @@
+# Template for Formula/pomar.rb. Homebrew does not load this file.
+# At a release, copy it to pomar.rb and replace @VERSION@ and @SHA256@ with the
+# version and the digest of the signed, notarized kit ZIP.
+class Pomar < Formula
+  desc "Local isolated agent seats and disposable CI"
+  homepage "https://github.com/rodriveracom/pomar"
+  url "https://github.com/rodriveracom/pomar/releases/download/v@VERSION@/pomar-slice19-macos-arm64.zip"
+  version "@VERSION@"
+  sha256 "@SHA256@"
+  license "MIT"
+
+  depends_on arch: :arm64
+  depends_on macos: :tahoe
+
+  def install
+    libexec.install Dir["*"]
+    # An exec script, not a symlink: pomar looks for its helpers beside the path it was run by.
+    bin.write_exec_script libexec/"pomar"
+  end
+
+  test do
+    assert_match "pomar #{version} ", shell_output("#{bin}/pomar version")
+  end
+end
