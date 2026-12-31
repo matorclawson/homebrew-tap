@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - `chaperone` 0.0.4, built from the release's source archive.
-- `openpassword` 0.5.17.
+- `openpassword` 0.5.19.
 
 ## 2026-12-27
 
